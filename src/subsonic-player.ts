@@ -93,7 +93,19 @@ async function syncPlaylists(api: SubsonicAPI): Promise<void> {
 			id: playlist.id,
 		});
 
+		if (currentPlaylist.playlist.songCount === 0) {
+			ui.notifications.warn("subsonic.sync.playlist.empty", {
+				format: {
+					playlistName: playlist.name,
+				},
+				localize: true,
+			});
+
+			continue;
+		}
+
 		const songEntries = currentPlaylist.playlist.entry;
+
 		if (!songEntries) {
 			ui.notifications.warn("subsonic.sync.playlist.failed", {
 				format: {

@@ -43,6 +43,7 @@
 				"none": "The Subsonic server returned no playlists."
 			},
 			"playlist": {
+				"empty": "Playlist '{playlistName}' has no songs and will be skipped.",
 				"failed": "Playlist '{playlistName}' failed to load songs."
 			}
 		},
