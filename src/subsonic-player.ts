@@ -193,6 +193,10 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
+	if (!getGame().user?.isGM) {
+		return;
+	}
+
 	const credentials = getGame().settings.get(
 		"foundryvtt-subsonic-player",
 		"subsonic-credentials-options",
