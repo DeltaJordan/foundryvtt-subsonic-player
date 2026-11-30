@@ -205,7 +205,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
-	if (!getGame().user?.isGM) {
+	if (!getGame().user?.hasPermission("PLAYLIST_CREATE")) {
 		return;
 	}
 
